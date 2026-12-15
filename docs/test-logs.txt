@@ -1,0 +1,177 @@
+﻿=== Candidate Workflow Management System — Observed Test Logs ===
+Generated: 2026-12-16T00:36:53+05:30
+
+--- 1. Dataset Importer (python -m backend.importer) ---
+python : Failed to find real location of C:\Python315\python.exe
+At line:7 char:12
++ $lines += (python -m backend.importer 2>&1 | Out-String)
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to find ...n315\python.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "imported_at": "2026-12-15T19:06:53Z",
+  "source_files": {
+    "csv": "D:\\candidate-workflow\\data\\original\\practice-data.csv",
+    "json": "D:\\candidate-workflow\\data\\original\\mock-input.json",
+    "data_dictionary": "D:\\candidate-workflow\\data\\original\\data-dictionary.csv"
+  },
+  "output_files": {
+    "cleaned_csv": "D:\\candidate-workflow\\data\\output\\applications-cleaned.csv",
+    "import_report": "D:\\candidate-workflow\\data\\output\\import-report.json"
+  },
+  "preserved_fields": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "data_dictionary_fields": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "submitted_date_handling": "Preserved verbatim as supplied (placeholder labels not converted to invented dates).",
+  "total_input_records": 24,
+  "successfully_imported_records": 24,
+  "rejected_records": 0,
+  "duplicate_records": 0,
+  "validation_errors": [],
+  "json_record_count": 24,
+  "json_parity_matches": true
+}
+
+--- 2. Node.js + Express Test Suite (npm.cmd --prefix server test) ---
+
+> candidate-workflow-server@1.0.0 test
+> node --test tests/*.test.js
+
+▶ Candidate Workflow Express + SQLite Backend
+  ✔ rejects missing or forged auth tokens (never trusts client-asserted roles) (15.8195ms)
+  ✔ enforces role visibility and CRUD permissions accurately (17.1136ms)
+  ✔ enforces all allowed and invalid status transitions and permission rules (26.2222ms)
+  ✔ rejects missing, empty, and malformed inputs with HTTP 400 (6.5247ms)
+  ✔ supports CSV/JSON import, CSV/JSON export, and live T01-T04 validation (20.4433ms)
+  ✔ completes full Candidate -> Recruiter -> Candidate -> Viewer user journey (19.8147ms)
+✔ Candidate Workflow Express + SQLite Backend (219.5063ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.23
+
+--- 3. Python Test Suite (python -m unittest discover -s tests -v) ---
+python : Failed to find real location of C:\Python315\python.exe
+At line:11 char:12
++ $lines += (python -m unittest discover -s tests -v 2>&1 | Out-String)
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to find ...n315\python.exe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_import_real_original_dataset (test_importer.DatasetImportTests.test_import_real_original_dataset) ... ok
+test_rejects_duplicates_missing_values_and_invalid_enums_without_silent_defaults 
+(test_importer.DatasetImportTests.test_rejects_duplicates_missing_values_and_invalid_enums_without_silent_defaults) 
+... ok
+test_complete_user_journey_and_backend_permission_enforcement 
+(test_user_journey.EndToEndUserJourneyTests.test_complete_user_journey_and_backend_permission_enforcement) ... [API] 
+127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/applications HTTP/1.1" 201 -
+[API] 127.0.0.1 - "GET /api/applications?q=0025&status=pending&role=requester HTTP/1.1" 200 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0025/status HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/applications/APPLICATION-0025 HTTP/1.1" 200 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0025/status HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/applications/APPLICATION-0002 HTTP/1.1" 200 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0002/status HTTP/1.1" 403 -
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 403: 'Forbidden'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+[API] 127.0.0.1 - "GET /api/applications/APPLICATION-0002/history HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/export/csv HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/export/json HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/validation HTTP/1.1" 200 -
+ok
+test_search_filter_and_validation_endpoint 
+(test_validation.CandidateWorkflowApiTests.test_search_filter_and_validation_endpoint) ... [API] 127.0.0.1 - "POST 
+/api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/applications?status=open&role=owner&q=0016 HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/validation/run HTTP/1.1" 200 -
+ok
+test_t01_normal_input_and_transitions 
+(test_validation.CandidateWorkflowApiTests.test_t01_normal_input_and_transitions) ... [API] 127.0.0.1 - "POST 
+/api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "GET /api/applications HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/applications HTTP/1.1" 201 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0025/status HTTP/1.1" 200 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0025/status HTTP/1.1" 200 -
+ok
+test_t02_missing_or_empty_input_rejected_without_silent_defaults 
+(test_validation.CandidateWorkflowApiTests.test_t02_missing_or_empty_input_rejected_without_silent_defaults) ... [API] 
+127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/applications HTTP/1.1" 422 -
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 422: 'Unprocessable Content'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+[API] 127.0.0.1 - "POST /api/applications HTTP/1.1" 422 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0001/status HTTP/1.1" 401 -
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 401: 'Unauthorized'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+ok
+test_t03_constraint_and_rbac_violations 
+(test_validation.CandidateWorkflowApiTests.test_t03_constraint_and_rbac_violations) ... [API] 127.0.0.1 - "POST 
+/api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/applications HTTP/1.1" 409 -
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 409: 'Conflict'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0002/status HTTP/1.1" 403 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0006/status HTTP/1.1" 403 -
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0004/status HTTP/1.1" 400 -
+C:\Python315\Lib\tempfile.py:538: ResourceWarning: Implicitly cleaning up <HTTPError 400: 'Bad Request'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+[API] 127.0.0.1 - "PATCH /api/applications/APPLICATION-0011/status HTTP/1.1" 400 -
+ok
+test_validation_suite_and_original_preservation 
+(test_validation.CandidateWorkflowApiTests.test_validation_suite_and_original_preservation) ... [API] 127.0.0.1 - 
+"POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+[API] 127.0.0.1 - "POST /api/auth/demo-login HTTP/1.1" 200 -
+ok
+test_exhaustive_transition_and_permission_matrix 
+(test_workflow_engine.WorkflowEngineUnitTests.test_exhaustive_transition_and_permission_matrix)
+Verify every (current_status, target_status, actor_role) combination against the matrix. ... ok
+test_invalid_inputs_and_closed_terminal_errors 
+(test_workflow_engine.WorkflowEngineUnitTests.test_invalid_inputs_and_closed_terminal_errors) ... ok
+test_owner_and_agent_remain_strictly_restricted 
+(test_workflow_engine.WorkflowEngineUnitTests.test_owner_and_agent_remain_strictly_restricted) ... ok
+test_sqlite_audit_history_records_both_allowed_and_rejected_transitions 
+(test_workflow_engine.WorkflowEngineUnitTests.test_sqlite_audit_history_records_both_allowed_and_rejected_transitions) 
+... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.828s
+
+OK
+

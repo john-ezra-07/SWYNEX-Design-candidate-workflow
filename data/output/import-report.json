@@ -1,0 +1,34 @@
+{
+  "imported_at": "2026-12-15T19:06:53Z",
+  "source_files": {
+    "csv": "D:\\candidate-workflow\\data\\original\\practice-data.csv",
+    "json": "D:\\candidate-workflow\\data\\original\\mock-input.json",
+    "data_dictionary": "D:\\candidate-workflow\\data\\original\\data-dictionary.csv"
+  },
+  "output_files": {
+    "cleaned_csv": "D:\\candidate-workflow\\data\\output\\applications-cleaned.csv",
+    "import_report": "D:\\candidate-workflow\\data\\output\\import-report.json"
+  },
+  "preserved_fields": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "data_dictionary_fields": [
+    "application_id",
+    "role",
+    "status",
+    "submitted_date",
+    "reviewer_role"
+  ],
+  "submitted_date_handling": "Preserved verbatim as supplied (placeholder labels not converted to invented dates).",
+  "total_input_records": 24,
+  "successfully_imported_records": 24,
+  "rejected_records": 0,
+  "duplicate_records": 0,
+  "validation_errors": [],
+  "json_record_count": 24,
+  "json_parity_matches": true
+}

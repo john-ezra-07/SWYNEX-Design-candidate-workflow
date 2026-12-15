@@ -1,0 +1,743 @@
+{
+  "exported_at": "2026-12-15T19:06:36.770Z",
+  "actor_role": "recruiter",
+  "synthetic_only": true,
+  "total": 24,
+  "records": [
+    {
+      "application_id": "APPLICATION-0001",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0002",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0003",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0004",
+      "role": "requester",
+      "status": "closed",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 3,
+        "total_steps": 3,
+        "label": "Closed",
+        "percent": 100
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": false,
+        "can_reassign_reviewer": false,
+        "allowed_transitions": []
+      }
+    },
+    {
+      "application_id": "APPLICATION-0005",
+      "role": "agent",
+      "status": "closed",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 3,
+        "total_steps": 3,
+        "label": "Closed",
+        "percent": 100
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": false,
+        "can_reassign_reviewer": false,
+        "allowed_transitions": []
+      }
+    },
+    {
+      "application_id": "APPLICATION-0006",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0007",
+      "role": "owner",
+      "status": "closed",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 3,
+        "total_steps": 3,
+        "label": "Closed",
+        "percent": 100
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": false,
+        "can_reassign_reviewer": false,
+        "allowed_transitions": []
+      }
+    },
+    {
+      "application_id": "APPLICATION-0008",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0009",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0010",
+      "role": "requester",
+      "status": "closed",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 3,
+        "total_steps": 3,
+        "label": "Closed",
+        "percent": 100
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": false,
+        "can_reassign_reviewer": false,
+        "allowed_transitions": []
+      }
+    },
+    {
+      "application_id": "APPLICATION-0011",
+      "role": "agent",
+      "status": "open",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0012",
+      "role": "owner",
+      "status": "closed",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 3,
+        "total_steps": 3,
+        "label": "Closed",
+        "percent": 100
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": false,
+        "can_reassign_reviewer": false,
+        "allowed_transitions": []
+      }
+    },
+    {
+      "application_id": "APPLICATION-0013",
+      "role": "owner",
+      "status": "pending",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0014",
+      "role": "requester",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0015",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0016",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0017",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0018",
+      "role": "requester",
+      "status": "open",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0019",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0020",
+      "role": "requester",
+      "status": "open",
+      "submitted_date": "Submitted Date 5",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0021",
+      "role": "agent",
+      "status": "pending",
+      "submitted_date": "Submitted Date 1",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 1,
+        "total_steps": 3,
+        "label": "Pending Triage",
+        "percent": 33
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "open",
+            "label": "Move to Open Review"
+          },
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0022",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 2",
+      "reviewer_role": "recruiter",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0023",
+      "role": "agent",
+      "status": "open",
+      "submitted_date": "Submitted Date 3",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    },
+    {
+      "application_id": "APPLICATION-0024",
+      "role": "owner",
+      "status": "open",
+      "submitted_date": "Submitted Date 4",
+      "reviewer_role": "viewer",
+      "is_synthetic": true,
+      "is_seed_record": true,
+      "notes": "",
+      "created_at": "2026-12-15T19:02:35Z",
+      "updated_at": "2026-12-15T19:02:35Z",
+      "progress": {
+        "step": 2,
+        "total_steps": 3,
+        "label": "Open Review",
+        "percent": 67
+      },
+      "permitted_actions": {
+        "actor_role": "recruiter",
+        "can_create": false,
+        "can_edit_notes": true,
+        "can_reassign_reviewer": true,
+        "allowed_transitions": [
+          {
+            "to_status": "closed",
+            "label": "Close Application"
+          }
+        ]
+      }
+    }
+  ]
+}

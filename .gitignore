@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+output/*.db
+output/*.db-shm
+output/*.db-wal
+frontend/dist/
+.env
+.env.*
