@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import {
+  CheckCircleIcon,
+  CheckShieldIcon,
+  LayersIcon,
+  RefreshIcon,
+  XCircleIcon,
+} from "../components/Icons.jsx";
 import { EmptyState, ErrorBanner, LoadingState, NoticeBanner } from "../components/StateFeedback.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 
@@ -52,7 +59,8 @@ export function ValidationDashboardPage() {
         </div>
 
         <button type="button" className="btn btn-primary" onClick={handleRunSuite} disabled={running || loading}>
-          {running ? "Running Validation Suite..." : "Re-Run Validation Suite"}
+          <RefreshIcon size={15} />
+          <span>{running ? "Running Validation Suite..." : "Re-Run Validation Suite"}</span>
         </button>
       </div>
 
@@ -67,17 +75,26 @@ export function ValidationDashboardPage() {
 
           <div className="stats-grid" aria-label="Validation summary">
             <div className="stat-card">
-              <div className="stat-label">Total Test Cases</div>
+              <div className="stat-card-top">
+                <div className="stat-label">Total Test Cases</div>
+                <span className="stat-icon-badge"><LayersIcon size={16} /></span>
+              </div>
               <div className="stat-value">{report.total}</div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Passed</div>
+              <div className="stat-card-top">
+                <div className="stat-label">Passed</div>
+                <span className="stat-icon-badge"><CheckCircleIcon size={16} /></span>
+              </div>
               <div className="stat-value" style={{ color: "var(--success-text)" }}>
                 {report.passed}
               </div>
             </div>
             <div className="stat-card">
-              <div className="stat-label">Failed</div>
+              <div className="stat-card-top">
+                <div className="stat-label">Failed</div>
+                <span className="stat-icon-badge"><XCircleIcon size={16} /></span>
+              </div>
               <div className="stat-value" style={{ color: report.failed ? "var(--danger-text)" : "var(--text)" }}>
                 {report.failed}
               </div>
@@ -89,7 +106,8 @@ export function ValidationDashboardPage() {
       <section className="card" aria-labelledby="validation-table-heading">
         <div className="card-header">
           <h2 id="validation-table-heading" className="card-title">
-            Validation Test Results
+            <CheckShieldIcon size={18} />
+            <span>Validation Test Results</span>
           </h2>
         </div>
 

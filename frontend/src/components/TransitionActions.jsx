@@ -1,4 +1,5 @@
 import React from "react";
+import { ArrowRightIcon, LockIcon } from "./Icons.jsx";
 
 export function TransitionActions({
   application,
@@ -12,8 +13,9 @@ export function TransitionActions({
 
   if (transitions.length === 0) {
     return showEmptyLabel ? (
-      <span style={{ color: "var(--text-subtle)", fontSize: "0.82rem" }}>
-        No transitions permitted for current role/status
+      <span style={{ color: "var(--text-subtle)", fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
+        <LockIcon size={13} />
+        <span>No transitions permitted for current role/status</span>
       </span>
     ) : null;
   }
@@ -28,7 +30,8 @@ export function TransitionActions({
           className={`btn btn-sm ${action.to_status === "open" ? "btn-primary" : "btn-danger"}`}
           onClick={() => onTransition(application.application_id, action.to_status, reason)}
         >
-          {isBusy ? "Updating..." : action.label}
+          <span>{isBusy ? "Updating..." : action.label}</span>
+          <ArrowRightIcon size={13} />
         </button>
       ))}
     </div>

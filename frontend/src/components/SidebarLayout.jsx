@@ -5,6 +5,8 @@ import {
   KeyIcon,
   MenuIcon,
   PortalIcon,
+  RefreshIcon,
+  SwitchIcon,
   UserIcon,
 } from "./Icons.jsx";
 
@@ -46,7 +48,7 @@ export function SidebarLayout({
           </div>
           <div>
             <div className="brand-title">TalentFlow Portal</div>
-            <div className="brand-subtitle">Synthetic Workflow Demo</div>
+            <div className="brand-subtitle">Candidate Workflow System</div>
           </div>
         </div>
 
@@ -72,8 +74,8 @@ export function SidebarLayout({
           <div className="active-role-box">
             <div className="active-role-label">Simulated Demo Role</div>
             <div className="active-role-value">{roleInfo?.label || actorRole}</div>
-            <div style={{ fontSize: "0.75rem", color: "#94a3b8", marginTop: "0.2rem" }}>
-              Header: <span className="mono">{actorRole}</span>
+            <div style={{ fontSize: "0.74rem", color: "#94a3b8", marginTop: "0.25rem" }}>
+              Session role: <span className="mono">{actorRole}</span>
             </div>
           </div>
 
@@ -82,7 +84,8 @@ export function SidebarLayout({
             className="btn btn-sm btn-dark"
             onClick={() => handleNav("login")}
           >
-            Switch Demo Role
+            <SwitchIcon size={14} />
+            <span>Switch Demo Role</span>
           </button>
 
           <button
@@ -91,7 +94,8 @@ export function SidebarLayout({
             onClick={onResetDemo}
             disabled={resetting}
           >
-            {resetting ? "Resetting..." : "Reset to 24 Seed Records"}
+            <RefreshIcon size={14} />
+            <span>{resetting ? "Resetting..." : "Reset to 24 Seed Records"}</span>
           </button>
         </div>
       </aside>
@@ -109,11 +113,14 @@ export function SidebarLayout({
               <MenuIcon size={20} />
             </button>
             <span className="demo-pill">
-              DEMO AUTH ONLY • SYNTHETIC DATA • SERVER-ENFORCED RBAC
+              <CheckShieldIcon size={14} />
+              <span>DEMO AUTH ONLY • SYNTHETIC DATA • SERVER-ENFORCED RBAC</span>
             </span>
           </div>
-          <div style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>
-            Active role: <strong className="mono">{actorRole}</strong>
+          <div className="topbar-role-chip">
+            <UserIcon size={14} />
+            <span>Active role:</span>
+            <strong className="mono">{actorRole}</strong>
           </div>
         </header>
 

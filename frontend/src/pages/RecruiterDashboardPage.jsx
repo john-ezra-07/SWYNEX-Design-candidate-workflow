@@ -1,5 +1,17 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import {
+  BriefcaseIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  DownloadIcon,
+  EyeIcon,
+  LayersIcon,
+  RefreshIcon,
+  SearchIcon,
+  SwitchIcon,
+  UserCheckIcon,
+} from "../components/Icons.jsx";
 import { EmptyState, ErrorBanner, LoadingState, NoticeBanner } from "../components/StateFeedback.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
 import { TransitionActions } from "../components/TransitionActions.jsx";
@@ -94,13 +106,16 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
         </div>
         <div className="actions-row">
           <button type="button" className="btn btn-sm" onClick={() => handleExport("csv")}>
-            Export CSV
+            <DownloadIcon size={14} />
+            <span>Export CSV</span>
           </button>
           <button type="button" className="btn btn-sm" onClick={() => handleExport("json")}>
-            Export JSON
+            <DownloadIcon size={14} />
+            <span>Export JSON</span>
           </button>
           <button type="button" className="btn" onClick={loadApplications} disabled={loading}>
-            Refresh Queue
+            <RefreshIcon size={15} />
+            <span>Refresh Queue</span>
           </button>
         </div>
       </div>
@@ -116,23 +131,38 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
       {summary && (
         <div className="stats-grid" aria-label="Pipeline metrics">
           <div className="stat-card">
-            <div className="stat-label">Total Applications</div>
+            <div className="stat-card-top">
+              <div className="stat-label">Total Applications</div>
+              <span className="stat-icon-badge"><LayersIcon size={16} /></span>
+            </div>
             <div className="stat-value">{summary.total}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Pending Triage</div>
+            <div className="stat-card-top">
+              <div className="stat-label">Pending Triage</div>
+              <span className="stat-icon-badge"><ClockIcon size={16} /></span>
+            </div>
             <div className="stat-value">{summary.by_status.pending}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Open Review</div>
+            <div className="stat-card-top">
+              <div className="stat-label">Open Review</div>
+              <span className="stat-icon-badge"><EyeIcon size={16} /></span>
+            </div>
             <div className="stat-value">{summary.by_status.open}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Closed</div>
+            <div className="stat-card-top">
+              <div className="stat-label">Closed</div>
+              <span className="stat-icon-badge"><CheckCircleIcon size={16} /></span>
+            </div>
             <div className="stat-value">{summary.by_status.closed}</div>
           </div>
           <div className="stat-card">
-            <div className="stat-label">Recruiter Assigned</div>
+            <div className="stat-card-top">
+              <div className="stat-label">Recruiter Assigned</div>
+              <span className="stat-icon-badge"><UserCheckIcon size={16} /></span>
+            </div>
             <div className="stat-value">{summary.by_reviewer_role.recruiter}</div>
           </div>
         </div>
@@ -142,13 +172,16 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
         <div className="filters-bar">
           <div className="field">
             <label htmlFor="search-app-id">Search by Application ID</label>
-            <input
-              id="search-app-id"
-              type="search"
-              value={searchId}
-              onChange={(e) => setSearchId(e.target.value)}
-              placeholder="e.g. APPLICATION-0001"
-            />
+            <div className="input-icon-wrap">
+              <span className="input-icon-leading"><SearchIcon size={15} /></span>
+              <input
+                id="search-app-id"
+                type="search"
+                value={searchId}
+                onChange={(e) => setSearchId(e.target.value)}
+                placeholder="e.g. APPLICATION-0001"
+              />
+            </div>
           </div>
 
           <div className="field">
@@ -198,7 +231,8 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
       <section className="card" aria-labelledby="recruiter-table-heading">
         <div className="card-header">
           <h2 id="recruiter-table-heading" className="card-title">
-            Applications ({data?.filtered_count ?? 0})
+            <BriefcaseIcon size={18} />
+            <span>Applications ({data?.filtered_count ?? 0})</span>
           </h2>
         </div>
 
@@ -258,7 +292,8 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
                             onClick={() => handleReviewerToggle(app)}
                             title="Switch reviewer_role between recruiter and viewer"
                           >
-                            Switch
+                            <SwitchIcon size={13} />
+                            <span>Switch</span>
                           </button>
                         )}
                       </div>

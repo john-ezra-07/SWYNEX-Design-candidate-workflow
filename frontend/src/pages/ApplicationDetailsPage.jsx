@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import {
+  ArrowLeftIcon,
+  ClockIcon,
+  FileTextIcon,
+  LockIcon,
+  SlidersIcon,
+} from "../components/Icons.jsx";
 import { ProgressStepper } from "../components/ProgressStepper.jsx";
 import { EmptyState, ErrorBanner, LoadingState, NoticeBanner } from "../components/StateFeedback.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
@@ -105,8 +112,9 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
     <>
       <div className="page-header">
         <div>
-          <button type="button" className="btn btn-sm" onClick={onBack} style={{ marginBottom: "0.5rem" }}>
-            ← Back to Queue
+          <button type="button" className="btn btn-sm" onClick={onBack} style={{ marginBottom: "0.55rem" }}>
+            <ArrowLeftIcon size={14} />
+            <span>Back to Queue</span>
           </button>
           <h1 className="page-title">
             Application Details: <span className="mono">{applicationId}</span>
@@ -133,7 +141,8 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
           <section className="card" aria-labelledby="five-fields-heading">
             <div className="card-header">
               <h2 id="five-fields-heading" className="card-title">
-                Five Original Fields
+                <FileTextIcon size={18} />
+                <span>Five Original Fields</span>
               </h2>
               <ProgressStepper status={app.status} progress={app.progress} />
             </div>
@@ -172,7 +181,8 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
             <section className="card" aria-labelledby="history-heading">
               <div className="card-header">
                 <h2 id="history-heading" className="card-title">
-                  Status & Audit History ({app.history?.length || 0})
+                  <ClockIcon size={18} />
+                  <span>Status & Audit History ({app.history?.length || 0})</span>
                 </h2>
               </div>
 
@@ -217,7 +227,8 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
             <section className="card" aria-labelledby="permitted-actions-heading">
               <div className="card-header">
                 <h2 id="permitted-actions-heading" className="card-title">
-                  Permitted Actions ({actorRole})
+                  <SlidersIcon size={18} />
+                  <span>Permitted Actions ({actorRole})</span>
                 </h2>
               </div>
 
@@ -260,7 +271,8 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
                       disabled={busy}
                       onClick={() => handleTransition(app.application_id, app.status === "pending" ? "open" : "pending")}
                     >
-                      Attempt Restricted Transition ({app.status} → {app.status === "pending" ? "open" : "pending"})
+                      <LockIcon size={13} />
+                      <span>Attempt Restricted Transition ({app.status} → {app.status === "pending" ? "open" : "pending"})</span>
                     </button>
                   </div>
                 )}

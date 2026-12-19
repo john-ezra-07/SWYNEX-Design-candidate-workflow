@@ -1,9 +1,10 @@
 import React from "react";
+import { AlertTriangleIcon, CheckCircleIcon, InfoIcon, XCircleIcon } from "./Icons.jsx";
 
 export function LoadingState({ message = "Loading workflow data..." }) {
   return (
     <div className="loading-state" role="status" aria-live="polite">
-      <p>{message}</p>
+      <p style={{ margin: 0 }}>{message}</p>
     </div>
   );
 }
@@ -13,8 +14,13 @@ export function ErrorBanner({ error, onDismiss }) {
   const text = typeof error === "string" ? error : error.message;
   return (
     <div className="alert alert-error" role="alert">
-      <div>
-        <strong>Action Error:</strong> {text}
+      <div className="alert-body">
+        <span className="alert-icon">
+          <XCircleIcon size={17} />
+        </span>
+        <div>
+          <strong>Action Error:</strong> {text}
+        </div>
       </div>
       {onDismiss && (
         <button type="button" className="btn btn-sm" onClick={onDismiss}>
@@ -26,11 +32,23 @@ export function ErrorBanner({ error, onDismiss }) {
 }
 
 export function NoticeBanner({ variant = "info", title, children }) {
+  const Icon =
+    variant === "success"
+      ? CheckCircleIcon
+      : variant === "warning"
+      ? AlertTriangleIcon
+      : InfoIcon;
+
   return (
     <div className={`alert alert-${variant}`} role="status">
-      <div>
-        {title && <strong>{title} </strong>}
-        {children}
+      <div className="alert-body">
+        <span className="alert-icon">
+          <Icon size={17} />
+        </span>
+        <div>
+          {title && <strong>{title} </strong>}
+          {children}
+        </div>
       </div>
     </div>
   );
