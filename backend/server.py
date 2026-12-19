@@ -1,7 +1,7 @@
 """Zero-dependency HTTP REST API server matching the Node.js Express API contract."""
 
 from __future__ import annotations
-
+import os
 import argparse
 import base64
 import csv
@@ -209,6 +209,22 @@ class WorkflowRequestHandler(BaseHTTPRequestHandler):
         self._send_cors_headers()
         self.send_header("Content-Length", "0")
         self.end_headers()
+
+ 
+    def do_HEAD(self) -> None:  # noqa: N802
+        parsed = urlparse(self.path)
+        path = parsed.path.rstrip("/") or "/"
+
+        if path == "/api/health":
+            self.send_response(200)
+            self._send_cors_headers()
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+
+        self.send_error(404, "Not Found")
+
 
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlparse(self.path)
@@ -439,15 +455,33 @@ def create_server(
     server.context = WorkflowContext(db_path=db_path, output_dir=output_dir, auth_secret=auth_secret)  # type: ignore[attr-defined]
     return server
 
-
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Candidate Workflow Management API server.")
-    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
-    parser.add_argument("--port", type=int, default=8000, help="Bind port (default: 8000)")
+    parser = argparse.ArgumentParser(
+        description="Run Candidate Workflow Management API server."
+    )
+
+    parser.add_argument(
+        "--host",
+        default=os.environ.get("HOST", "0.0.0.0"),
+        help="Bind host"
+    )
+
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.environ.get("PORT", "8000")),
+        help="Bind port"
+    )
+
     args = parser.parse_args()
 
     server = create_server(host=args.host, port=args.port)
-    print(f"Candidate Workflow API listening on http://{args.host}:{args.port} (synthetic practice data)")
+
+    print(
+        f"Candidate Workflow API listening on "
+        f"http://{args.host}:{args.port} (synthetic practice data)"
+    )
+
     try:
         server.serve_forever()
     except KeyboardInterrupt:
