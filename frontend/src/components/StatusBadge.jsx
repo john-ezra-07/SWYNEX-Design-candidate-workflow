@@ -1,5 +1,4 @@
 import React from "react";
-import { CheckCircleIcon, ClockIcon, EyeIcon, LockIcon, XCircleIcon } from "./Icons.jsx";
 
 const VARIANT_CLASS = {
   pending: "badge-pending",
@@ -9,20 +8,12 @@ const VARIANT_CLASS = {
   FAIL: "badge-fail",
 };
 
-const ICON_MAP = {
-  pending: ClockIcon,
-  open: EyeIcon,
-  closed: LockIcon,
-  PASS: CheckCircleIcon,
-  FAIL: XCircleIcon,
-};
-
-export function StatusBadge({ value }) {
+export function StatusBadge({ value, showDot = true }) {
   const cls = VARIANT_CLASS[value] || "badge-neutral";
-  const Icon = ICON_MAP[value];
+  const isDotCandidate = showDot && Boolean(VARIANT_CLASS[value]);
   return (
     <span className={`badge ${cls}`}>
-      {Icon && <Icon size={12} />}
+      {isDotCandidate && <span className="badge-dot" aria-hidden="true" />}
       <span>{value}</span>
     </span>
   );

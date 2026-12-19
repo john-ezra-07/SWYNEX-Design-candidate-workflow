@@ -33,23 +33,23 @@ export function RoleLoginPage({ meta, actorRole, onSelectRole }) {
         <div>
           <h1 className="page-title">Demo Role Selection</h1>
           <p className="page-subtitle">
-            Choose a simulated candidate, reviewer, or read-only viewer persona to test backend-enforced workflow permissions.
+            Select a simulated candidate, recruiter, or read-only viewer identity to evaluate server-enforced workflow permissions.
           </p>
         </div>
       </div>
 
-      <NoticeBanner variant="warning" title="Demo Authentication Notice:">
-        {disclaimer} Sign-in calls <span className="mono">POST /api/auth/demo-login</span> and attaches a server-signed{" "}
-        <span className="mono">Authorization: Bearer</span> token validated against the backend RBAC matrix.
+      <NoticeBanner variant="info" title="Simulated Identity Notice:">
+        {disclaimer} Sign-in invokes <span className="mono">POST /api/auth/demo-login</span> and attaches a server-signed{" "}
+        <span className="mono">Authorization: Bearer</span> token validated against the backend RBAC policy.
       </NoticeBanner>
 
       <section className="card" aria-labelledby="role-selection-heading">
         <div className="card-header">
           <h2 id="role-selection-heading" className="card-title">
-            <KeyIcon size={18} />
-            <span>Select Simulated Role</span>
+            <span className="card-title-icon"><KeyIcon size={17} /></span>
+            <span>Available Demo Personas</span>
           </h2>
-          <span className="badge badge-neutral">All records are synthetic</span>
+          <span className="badge badge-neutral">Synthetic Practice Dataset</span>
         </div>
 
         <div className="role-grid">
@@ -70,35 +70,23 @@ export function RoleLoginPage({ meta, actorRole, onSelectRole }) {
                 onClick={() => onSelectRole(roleKey)}
                 aria-pressed={selected}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.65rem" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+                <div className="role-card-header">
+                  <div className="role-card-identity">
                     <div className="role-icon-box">
-                      <RoleIcon size={18} />
+                      <RoleIcon size={17} />
                     </div>
-                    <strong style={{ fontSize: "0.98rem", fontFamily: "var(--font-display)" }}>{info.label}</strong>
+                    <strong className="role-card-title">{info.label}</strong>
                   </div>
-                  <StatusBadge value={info.is_read_only ? "Read-Only" : info.category} />
+                  <StatusBadge value={info.is_read_only ? "Read-Only" : info.category} showDot={false} />
                 </div>
 
-                <div className="mono" style={{ color: "var(--primary)", fontWeight: 600 }}>
+                <div className="mono" style={{ color: "var(--pro-blue)" }}>
                   role = "{roleKey}"
                 </div>
 
-                <p style={{ margin: 0, fontSize: "0.86rem", color: "var(--text-muted)" }}>
-                  {info.description}
-                </p>
+                <p className="role-card-desc">{info.description}</p>
 
-                <span
-                  style={{
-                    fontSize: "0.82rem",
-                    fontWeight: 600,
-                    color: "var(--primary)",
-                    marginTop: "auto",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.35rem",
-                  }}
-                >
+                <span className="role-card-cta">
                   <span>{selected ? "Active Role — Open Workspace" : "Enter Workspace"}</span>
                   <ArrowRightIcon size={14} />
                 </span>

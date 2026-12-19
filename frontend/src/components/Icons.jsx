@@ -254,3 +254,20 @@ export function SwitchIcon({ size = 15, className }) {
     </svg>
   );
 }
+
+export function PanelLeftIcon({ size = 16, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <rect width="18" height="18" x="3" y="3" rx="2" />
+      <path d="M9 3v18" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ size = 15, className }) {
+  return (
+    <svg {...baseProps(size, className)}>
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  );
+}

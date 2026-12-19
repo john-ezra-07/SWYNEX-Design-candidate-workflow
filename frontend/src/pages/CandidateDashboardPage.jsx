@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import { ApplicationsTable } from "../components/ApplicationsTable.jsx";
 import {
   CheckCircleIcon,
   ClockIcon,
@@ -12,10 +13,8 @@ import {
   RefreshIcon,
   SearchIcon,
 } from "../components/Icons.jsx";
-import { ProgressStepper } from "../components/ProgressStepper.jsx";
 import { EmptyState, ErrorBanner, LoadingState, NoticeBanner } from "../components/StateFeedback.jsx";
 import { StatusBadge } from "../components/StatusBadge.jsx";
-import { TransitionActions } from "../components/TransitionActions.jsx";
 
 export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
   const [data, setData] = useState(null);
@@ -121,7 +120,7 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
         <div>
           <h1 className="page-title">Candidate Dashboard</h1>
           <p className="page-subtitle">
-            View SQLite-persisted applications scoped by the backend for <span className="mono">{actorRole}</span> and submit new synthetic applications.
+            Monitor SQLite-persisted application progress scoped by the backend for <span className="mono">{actorRole}</span> and submit new applications.
           </p>
         </div>
 
@@ -134,7 +133,7 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
             <DownloadIcon size={14} />
             <span>Export JSON</span>
           </button>
-          <button type="button" className="btn btn-sm" onClick={loadApplications} disabled={loading}>
+          <button type="button" className="btn btn-sm btn-secondary" onClick={loadApplications} disabled={loading}>
             <RefreshIcon size={14} />
             <span>Refresh</span>
           </button>
@@ -152,31 +151,46 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
         <div className="stats-grid" aria-label="Application status summary">
           <div className="stat-card">
             <div className="stat-card-top">
-              <div className="stat-label">Visible Records</div>
-              <span className="stat-icon-badge"><LayersIcon size={16} /></span>
+              <div className="stat-label">Total Applications</div>
+              <span className="stat-icon-badge"><LayersIcon size={15} /></span>
             </div>
-            <div className="stat-value">{data.filtered_count}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{data.filtered_count}</div>
+              <span className="stat-indicator" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
-              <div className="stat-label">Pending</div>
-              <span className="stat-icon-badge"><ClockIcon size={16} /></span>
+              <div className="stat-label">Pending Applications</div>
+              <span className="stat-icon-badge pending"><ClockIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.pending}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.pending}</div>
+              <span className="stat-indicator pending" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
               <div className="stat-label">Open Review</div>
-              <span className="stat-icon-badge"><EyeIcon size={16} /></span>
+              <span className="stat-icon-badge open"><EyeIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.open}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.open}</div>
+              <span className="stat-indicator open" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
-              <div className="stat-label">Closed</div>
-              <span className="stat-icon-badge"><CheckCircleIcon size={16} /></span>
+              <div className="stat-label">Closed Applications</div>
+              <span className="stat-icon-badge closed"><CheckCircleIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.closed}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.closed}</div>
+              <span className="stat-indicator closed" aria-hidden="true" />
+            </div>
           </div>
         </div>
       )}
@@ -185,7 +199,7 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
         <section className="card" aria-labelledby="candidate-apps-heading">
           <div className="card-header">
             <h2 id="candidate-apps-heading" className="card-title">
-              <FileTextIcon size={18} />
+              <span className="card-title-icon"><FileTextIcon size={17} /></span>
               <span>Applications ({data?.filtered_count ?? 0})</span>
             </h2>
             {data?.scoped_to_role && (
@@ -193,7 +207,7 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
             )}
           </div>
 
-          <div className="filters-bar" style={{ marginBottom: "1rem" }}>
+          <div className="filters-bar" style={{ marginBottom: "16px" }}>
             <div className="field">
               <label htmlFor="cand-search-id">Search Application ID</label>
               <div className="input-icon-wrap">
@@ -207,7 +221,7 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
                 />
               </div>
             </div>
-            <div className="field">
+            <div className="field" style={{ maxWidth: "200px" }}>
               <label htmlFor="cand-filter-status">Status</label>
               <select
                 id="cand-filter-status"
@@ -230,148 +244,105 @@ export function CandidateDashboardPage({ actorRole, onOpenDetails }) {
               description="Submit a new synthetic application or adjust the search/status filter."
             />
           ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Application ID</th>
-                    <th>Submission Date</th>
-                    <th>Status</th>
-                    <th>Progress</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {items.map((app) => (
-                    <tr key={app.application_id}>
-                      <td>
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          style={{ border: 0, padding: 0, background: "transparent", color: "var(--primary)" }}
-                          onClick={() => onOpenDetails(app.application_id)}
-                        >
-                          <span className="mono">{app.application_id}</span>
-                        </button>
-                        <div style={{ fontSize: "0.76rem", color: "var(--text-subtle)" }}>
-                          role: {app.role}
-                        </div>
-                      </td>
-                      <td>{app.submitted_date}</td>
-                      <td>
-                        <StatusBadge value={app.status} />
-                      </td>
-                      <td>
-                        <ProgressStepper status={app.status} progress={app.progress} />
-                      </td>
-                      <td>
-                        <div className="actions-row">
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            onClick={() => onOpenDetails(app.application_id)}
-                          >
-                            Details
-                          </button>
-                          <TransitionActions
-                            application={app}
-                            busyId={busyId}
-                            onTransition={handleTransition}
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ApplicationsTable
+              items={items}
+              busyId={busyId}
+              onOpenDetails={onOpenDetails}
+              onTransition={handleTransition}
+            />
           )}
         </section>
 
         <section className="card" aria-labelledby="create-app-heading">
           <div className="card-header">
             <h2 id="create-app-heading" className="card-title">
-              <PlusCircleIcon size={18} />
+              <span className="card-title-icon"><PlusCircleIcon size={17} /></span>
               <span>Create Synthetic Application</span>
             </h2>
-            <StatusBadge value={canCreate ? "Permitted" : "Blocked by Role"} />
+            <StatusBadge value={canCreate ? "Permitted" : "Restricted"} showDot={false} />
           </div>
 
           {!canCreate && (
-            <div style={{ marginBottom: "1rem" }}>
+            <div style={{ marginBottom: "14px" }}>
               <NoticeBanner variant="info" title="Backend Permission Check:">
-                Current role <span className="mono">{actorRole}</span> cannot submit applications. Submitting will return HTTP 403 from the backend API.
+                Current role <span className="mono">{actorRole}</span> cannot submit applications. Submitting returns HTTP 403 from the backend API.
               </NoticeBanner>
             </div>
           )}
 
           <form onSubmit={handleCreate} className="form-grid" noValidate>
-            <div className="field">
-              <label htmlFor="create-app-id">Application ID (synthetic text)</label>
-              <input
-                id="create-app-id"
-                type="text"
-                value={applicationId}
-                onChange={(e) => setApplicationId(e.target.value)}
-                placeholder="e.g. APPLICATION-0025"
-                aria-describedby="create-app-id-hint"
-              />
-              <span id="create-app-id-hint" className="field-hint">
-                Required. Must be unique and 3–64 characters.
-              </span>
+            <div className="form-section">
+              <div className="form-section-title">Application Identity</div>
+              <div className="field">
+                <label htmlFor="create-app-id">Application ID (synthetic text)</label>
+                <input
+                  id="create-app-id"
+                  type="text"
+                  value={applicationId}
+                  onChange={(e) => setApplicationId(e.target.value)}
+                  placeholder="e.g. APPLICATION-0025"
+                  aria-describedby="create-app-id-hint"
+                />
+                <span id="create-app-id-hint" className="field-hint">
+                  Required. Must be unique and 3–64 characters.
+                </span>
+              </div>
+
+              <div className="form-row">
+                <div className="field">
+                  <label htmlFor="create-role">Applicant Role</label>
+                  <select id="create-role" value={role} onChange={(e) => setRole(e.target.value)}>
+                    <option value="requester">requester</option>
+                    <option value="owner">owner</option>
+                    <option value="agent">agent</option>
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="create-reviewer-role">Reviewer Role</label>
+                  <select
+                    id="create-reviewer-role"
+                    value={reviewerRole}
+                    onChange={(e) => setReviewerRole(e.target.value)}
+                  >
+                    <option value="recruiter">recruiter</option>
+                    <option value="viewer">viewer</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
-            <div className="form-row">
+            <div className="form-section">
+              <div className="form-section-title">Submission Metadata</div>
               <div className="field">
-                <label htmlFor="create-role">Applicant Role</label>
-                <select id="create-role" value={role} onChange={(e) => setRole(e.target.value)}>
-                  <option value="requester">requester</option>
-                  <option value="owner">owner</option>
-                  <option value="agent">agent</option>
-                </select>
+                <label htmlFor="create-submitted-date">Submission Date (ISO-8601 or synthetic label)</label>
+                <input
+                  id="create-submitted-date"
+                  type="text"
+                  value={submittedDate}
+                  onChange={(e) => setSubmittedDate(e.target.value)}
+                  placeholder="e.g. Submitted Date 6 or 2026-12-15T10:30:00Z"
+                  aria-describedby="create-date-hint"
+                />
+                <span id="create-date-hint" className="field-hint">
+                  Required; empty values are rejected by the backend without silent defaults.
+                </span>
               </div>
 
               <div className="field">
-                <label htmlFor="create-reviewer-role">Reviewer Role</label>
-                <select
-                  id="create-reviewer-role"
-                  value={reviewerRole}
-                  onChange={(e) => setReviewerRole(e.target.value)}
-                >
-                  <option value="recruiter">recruiter</option>
-                  <option value="viewer">viewer</option>
-                </select>
+                <label htmlFor="create-notes">Notes (optional, synthetic only)</label>
+                <textarea
+                  id="create-notes"
+                  rows={3}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder="Synthetic screening context..."
+                />
               </div>
-            </div>
-
-            <div className="field">
-              <label htmlFor="create-submitted-date">Submission Date (ISO-8601 or synthetic label)</label>
-              <input
-                id="create-submitted-date"
-                type="text"
-                value={submittedDate}
-                onChange={(e) => setSubmittedDate(e.target.value)}
-                placeholder="e.g. Submitted Date 6 or 2026-12-15T10:30:00Z"
-                aria-describedby="create-date-hint"
-              />
-              <span id="create-date-hint" className="field-hint">
-                Required; empty values are rejected by the backend without silent defaults.
-              </span>
-            </div>
-
-            <div className="field">
-              <label htmlFor="create-notes">Notes (optional, synthetic only)</label>
-              <textarea
-                id="create-notes"
-                rows={3}
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-                placeholder="Synthetic screening context..."
-              />
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={submitting}>
-              {canCreate ? <PlusCircleIcon size={16} /> : <LockIcon size={16} />}
+              {canCreate ? <PlusCircleIcon size={16} /> : <LockIcon size={15} />}
               <span>{submitting ? "Submitting..." : "Submit Application (Starts Pending)"}</span>
             </button>
           </form>

@@ -54,7 +54,7 @@ export function ValidationDashboardPage() {
         <div>
           <h1 className="page-title">Validation Dashboard</h1>
           <p className="page-subtitle">
-            Live verification results matching <span className="mono">validation-template.csv</span> (T01, T02, and T03).
+            Automated QA verification aligned with <span className="mono">validation-template.csv</span> across T01, T02, and T03.
           </p>
         </div>
 
@@ -69,34 +69,44 @@ export function ValidationDashboardPage() {
       {report && (
         <>
           <NoticeBanner variant="info" title="Evidence Export:">
-            Results are dynamically executed against an isolated SQLite database and exported to{" "}
-            <span className="mono">data/output/validation-results.csv</span> (last run: {report.run_at}).
+            Executed against an isolated SQLite database and exported to{" "}
+            <span className="mono">data/output/validation-results.csv</span> (last run:{" "}
+            <span className="mono">{report.run_at}</span>).
           </NoticeBanner>
 
           <div className="stats-grid" aria-label="Validation summary">
             <div className="stat-card">
               <div className="stat-card-top">
                 <div className="stat-label">Total Test Cases</div>
-                <span className="stat-icon-badge"><LayersIcon size={16} /></span>
+                <span className="stat-icon-badge"><LayersIcon size={15} /></span>
               </div>
-              <div className="stat-value">{report.total}</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-card-top">
-                <div className="stat-label">Passed</div>
-                <span className="stat-icon-badge"><CheckCircleIcon size={16} /></span>
-              </div>
-              <div className="stat-value" style={{ color: "var(--success-text)" }}>
-                {report.passed}
+              <div className="stat-value-row">
+                <div className="stat-value">{report.total}</div>
+                <span className="stat-indicator" aria-hidden="true" />
               </div>
             </div>
+
             <div className="stat-card">
               <div className="stat-card-top">
-                <div className="stat-label">Failed</div>
-                <span className="stat-icon-badge"><XCircleIcon size={16} /></span>
+                <div className="stat-label">Passed Tests</div>
+                <span className="stat-icon-badge pass"><CheckCircleIcon size={15} /></span>
               </div>
-              <div className="stat-value" style={{ color: report.failed ? "var(--danger-text)" : "var(--text)" }}>
-                {report.failed}
+              <div className="stat-value-row">
+                <div className="stat-value pass">{report.passed}</div>
+                <span className="stat-indicator closed" aria-hidden="true" />
+              </div>
+            </div>
+
+            <div className="stat-card">
+              <div className="stat-card-top">
+                <div className="stat-label">Failed Tests</div>
+                <span className={`stat-icon-badge ${report.failed ? "fail" : ""}`}>
+                  <XCircleIcon size={15} />
+                </span>
+              </div>
+              <div className="stat-value-row">
+                <div className={`stat-value ${report.failed ? "fail" : ""}`}>{report.failed}</div>
+                <span className={`stat-indicator ${report.failed ? "fail" : ""}`} aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -106,9 +116,15 @@ export function ValidationDashboardPage() {
       <section className="card" aria-labelledby="validation-table-heading">
         <div className="card-header">
           <h2 id="validation-table-heading" className="card-title">
-            <CheckShieldIcon size={18} />
-            <span>Validation Test Results</span>
+            <span className="card-title-icon"><CheckShieldIcon size={17} /></span>
+            <span>Validation Results</span>
           </h2>
+          {report && (
+            <span className={`badge ${report.failed === 0 ? "badge-pass" : "badge-fail"}`}>
+              <span className="badge-dot" aria-hidden="true" />
+              <span>{report.failed === 0 ? "All Checks Passing" : `${report.failed} Failed`}</span>
+            </span>
+          )}
         </div>
 
         {loading ? (
@@ -124,21 +140,25 @@ export function ValidationDashboardPage() {
                   <th>Test Case</th>
                   <th>Expected Result</th>
                   <th>Observed Result</th>
-                  <th>Pass / Fail</th>
+                  <th>Status</th>
                   <th>Evidence</th>
                 </tr>
               </thead>
               <tbody>
                 {results.map((row) => (
                   <tr key={row.test_id}>
-                    <td className="mono" style={{ fontWeight: 700 }}>{row.test_id}</td>
-                    <td style={{ fontWeight: 600 }}>{row.test_case}</td>
-                    <td>{row.expected}</td>
-                    <td>{row.observed}</td>
+                    <td className="mono" style={{ fontWeight: 600, whiteSpace: "nowrap" }}>
+                      {row.test_id}
+                    </td>
+                    <td style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{row.test_case}</td>
+                    <td className="td-wrap">{row.expected}</td>
+                    <td className="td-wrap">{row.observed}</td>
                     <td>
                       <StatusBadge value={row.pass_fail} />
                     </td>
-                    <td style={{ fontSize: "0.84rem", color: "var(--text-muted)" }}>{row.evidence}</td>
+                    <td className="td-wrap" style={{ fontSize: "12.5px", color: "var(--text-secondary)" }}>
+                      {row.evidence}
+                    </td>
                   </tr>
                 ))}
               </tbody>

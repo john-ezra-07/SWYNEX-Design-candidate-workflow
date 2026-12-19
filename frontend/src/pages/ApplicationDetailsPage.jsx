@@ -34,7 +34,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
     } finally {
       setLoading(false);
     }
-  }, [applicationId, actorRole]);
+  }, [applicationId]);
 
   useEffect(() => {
     loadDetail();
@@ -51,7 +51,6 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
       setSuccessMsg(`Transitioned status to '${updated.status}'.`);
     } catch (err) {
       setError(err);
-      // Refresh details so newly recorded REJECTED audit entry appears immediately
       try {
         const refreshed = await api.getApplication(applicationId);
         setApp(refreshed);
@@ -112,7 +111,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
     <>
       <div className="page-header">
         <div>
-          <button type="button" className="btn btn-sm" onClick={onBack} style={{ marginBottom: "0.55rem" }}>
+          <button type="button" className="btn btn-sm btn-secondary" onClick={onBack} style={{ marginBottom: "10px" }}>
             <ArrowLeftIcon size={14} />
             <span>Back to Queue</span>
           </button>
@@ -120,7 +119,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
             Application Details: <span className="mono">{applicationId}</span>
           </h1>
           <p className="page-subtitle">
-            Displays all five original schema fields, audit status history, and server-computed permitted actions.
+            Displays all five original schema fields, immutable audit status history, and server-computed permitted actions.
           </p>
         </div>
       </div>
@@ -141,7 +140,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
           <section className="card" aria-labelledby="five-fields-heading">
             <div className="card-header">
               <h2 id="five-fields-heading" className="card-title">
-                <FileTextIcon size={18} />
+                <span className="card-title-icon"><FileTextIcon size={17} /></span>
                 <span>Five Original Fields</span>
               </h2>
               <ProgressStepper status={app.status} progress={app.progress} />
@@ -155,7 +154,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
               <div className="detail-item">
                 <div className="detail-label">role</div>
                 <div className="detail-value">
-                  <StatusBadge value={app.role} />
+                  <StatusBadge value={app.role} showDot={false} />
                 </div>
               </div>
               <div className="detail-item">
@@ -171,17 +170,17 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
               <div className="detail-item">
                 <div className="detail-label">reviewer_role</div>
                 <div className="detail-value">
-                  <StatusBadge value={app.reviewer_role} />
+                  <StatusBadge value={app.reviewer_role} showDot={false} />
                 </div>
               </div>
             </div>
           </section>
 
-          <div className="split-grid">
+          <div className="details-split-grid">
             <section className="card" aria-labelledby="history-heading">
               <div className="card-header">
                 <h2 id="history-heading" className="card-title">
-                  <ClockIcon size={18} />
+                  <span className="card-title-icon"><ClockIcon size={17} /></span>
                   <span>Status & Audit History ({app.history?.length || 0})</span>
                 </h2>
               </div>
@@ -197,9 +196,12 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
                     const ts = entry.timestamp ?? entry.created_at;
                     const resultVal = entry.result || "ALLOWED";
                     return (
-                      <li key={entry.id} className="timeline-item">
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-                          <div style={{ fontWeight: 600, fontSize: "0.92rem" }}>
+                      <li
+                        key={entry.id}
+                        className={`timeline-item ${resultVal === "ALLOWED" ? "allowed" : "rejected"}`}
+                      >
+                        <div className="timeline-head">
+                          <div style={{ fontWeight: 600, fontSize: "13.5px" }}>
                             {entry.action}{" "}
                             <span className="mono">
                               ({prevStatus} → {nextStatus})
@@ -207,9 +209,7 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
                           </div>
                           <StatusBadge value={resultVal === "ALLOWED" ? "PASS" : "FAIL"} />
                         </div>
-                        <div style={{ fontSize: "0.86rem", color: "var(--text-muted)", margin: "0.2rem 0" }}>
-                          {entry.reason}
-                        </div>
+                        <div className="timeline-reason">{entry.reason}</div>
                         <div className="timeline-meta">
                           <span>acting_demo_role: <strong>{actingRole}</strong></span>
                           <span>•</span>
@@ -227,61 +227,59 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
             <section className="card" aria-labelledby="permitted-actions-heading">
               <div className="card-header">
                 <h2 id="permitted-actions-heading" className="card-title">
-                  <SlidersIcon size={18} />
+                  <span className="card-title-icon"><SlidersIcon size={17} /></span>
                   <span>Permitted Actions ({actorRole})</span>
                 </h2>
               </div>
 
               <div className="form-grid">
-                <div className="field">
-                  <label htmlFor="transition-reason">Transition Reason (optional)</label>
-                  <input
-                    id="transition-reason"
-                    type="text"
-                    value={reason}
-                    onChange={(e) => setReason(e.target.value)}
-                    placeholder="e.g. Screening completed or candidate withdrew"
-                    disabled={(app.permitted_actions?.allowed_transitions || []).length === 0}
-                  />
-                </div>
-
-                <div>
-                  <div style={{ fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.45rem" }}>
-                    Status Transitions
+                <div className="form-section">
+                  <div className="form-section-title">Workflow Transitions</div>
+                  <div className="field">
+                    <label htmlFor="transition-reason">Transition Reason (optional)</label>
+                    <input
+                      id="transition-reason"
+                      type="text"
+                      value={reason}
+                      onChange={(e) => setReason(e.target.value)}
+                      placeholder="e.g. Screening completed or candidate withdrew"
+                      disabled={(app.permitted_actions?.allowed_transitions || []).length === 0}
+                    />
                   </div>
-                  <TransitionActions
-                    application={app}
-                    busyId={busy ? app.application_id : null}
-                    onTransition={handleTransition}
-                    reason={reason}
-                    showEmptyLabel
-                  />
-                </div>
 
-                {(app.permitted_actions?.allowed_transitions || []).length === 0 && (
-                  <div className="detail-item">
-                    <div className="detail-label">Verify Backend Guard</div>
-                    <p style={{ margin: "0.3rem 0 0.6rem", fontSize: "0.82rem", color: "var(--text-muted)" }}>
-                      Test server-side enforcement by attempting a restricted status change as{" "}
-                      <span className="mono">{actorRole}</span>.
-                    </p>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-danger"
-                      disabled={busy}
-                      onClick={() => handleTransition(app.application_id, app.status === "pending" ? "open" : "pending")}
-                    >
-                      <LockIcon size={13} />
-                      <span>Attempt Restricted Transition ({app.status} → {app.status === "pending" ? "open" : "pending"})</span>
-                    </button>
+                  <div>
+                    <TransitionActions
+                      application={app}
+                      busyId={busy ? app.application_id : null}
+                      onTransition={handleTransition}
+                      reason={reason}
+                      showEmptyLabel
+                    />
                   </div>
-                )}
+
+                  {(app.permitted_actions?.allowed_transitions || []).length === 0 && (
+                    <div className="detail-item" style={{ marginTop: "4px" }}>
+                      <div className="detail-label">Verify Backend Guard</div>
+                      <p style={{ margin: "4px 0 8px", fontSize: "12.5px", color: "var(--text-secondary)" }}>
+                        Test server-side RBAC enforcement by attempting a restricted status change as{" "}
+                        <span className="mono">{actorRole}</span>.
+                      </p>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-danger"
+                        disabled={busy}
+                        onClick={() => handleTransition(app.application_id, app.status === "pending" ? "open" : "pending")}
+                      >
+                        <LockIcon size={13} />
+                        <span>Attempt Restricted Transition ({app.status} → {app.status === "pending" ? "open" : "pending"})</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
 
                 {app.permitted_actions?.can_reassign_reviewer && (
-                  <div>
-                    <div style={{ fontSize: "0.84rem", fontWeight: 600, marginBottom: "0.45rem" }}>
-                      Reassign Reviewer Role
-                    </div>
+                  <div className="form-section">
+                    <div className="form-section-title">Reassign Reviewer Role</div>
                     <div className="actions-row">
                       <button
                         type="button"
@@ -303,7 +301,8 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
                   </div>
                 )}
 
-                <form onSubmit={handleSaveNotes} className="form-grid">
+                <form onSubmit={handleSaveNotes} className="form-section">
+                  <div className="form-section-title">Review Notes</div>
                   <div className="field">
                     <label htmlFor="detail-notes">Synthetic Notes</label>
                     <textarea
@@ -316,9 +315,11 @@ export function ApplicationDetailsPage({ applicationId, actorRole, onBack }) {
                     />
                   </div>
                   {app.permitted_actions?.can_edit_notes && (
-                    <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
-                      Save Notes
-                    </button>
+                    <div>
+                      <button type="submit" className="btn btn-primary btn-sm" disabled={busy}>
+                        Save Notes
+                      </button>
+                    </div>
                   )}
                 </form>
               </div>

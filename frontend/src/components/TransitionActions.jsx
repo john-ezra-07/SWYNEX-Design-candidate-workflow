@@ -13,9 +13,17 @@ export function TransitionActions({
 
   if (transitions.length === 0) {
     return showEmptyLabel ? (
-      <span style={{ color: "var(--text-subtle)", fontSize: "0.82rem", display: "inline-flex", alignItems: "center", gap: "0.3rem" }}>
-        <LockIcon size={13} />
-        <span>No transitions permitted for current role/status</span>
+      <span
+        style={{
+          color: "var(--text-secondary)",
+          fontSize: "12px",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "4px",
+        }}
+      >
+        <LockIcon size={12} />
+        <span>No transitions permitted</span>
       </span>
     ) : null;
   }

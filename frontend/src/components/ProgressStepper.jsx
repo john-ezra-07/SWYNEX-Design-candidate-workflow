@@ -6,8 +6,13 @@ export function ProgressStepper({ status, progress }) {
 
   return (
     <div className="stepper" aria-label={`Application progress: ${label} (${step} of 3)`}>
-      <div className="stepper-track">
-        <div className={`stepper-fill ${status}`} />
+      <div className="stepper-segments" aria-hidden="true">
+        {[1, 2, 3].map((idx) => (
+          <div
+            key={idx}
+            className={`stepper-seg ${idx <= step ? `active ${status}` : ""}`}
+          />
+        ))}
       </div>
       <div className="stepper-labels">
         <span>{label}</span>

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client.js";
+import { ApplicationsTable } from "../components/ApplicationsTable.jsx";
 import {
   BriefcaseIcon,
   CheckCircleIcon,
@@ -9,12 +10,9 @@ import {
   LayersIcon,
   RefreshIcon,
   SearchIcon,
-  SwitchIcon,
   UserCheckIcon,
 } from "../components/Icons.jsx";
 import { EmptyState, ErrorBanner, LoadingState, NoticeBanner } from "../components/StateFeedback.jsx";
-import { StatusBadge } from "../components/StatusBadge.jsx";
-import { TransitionActions } from "../components/TransitionActions.jsx";
 
 export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
   const [data, setData] = useState(null);
@@ -41,7 +39,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
     } finally {
       setLoading(false);
     }
-  }, [actorRole, searchId, statusFilter, roleFilter]);
+  }, [searchId, statusFilter, roleFilter]);
 
   useEffect(() => {
     loadApplications();
@@ -101,7 +99,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
         <div>
           <h1 className="page-title">Recruiter Dashboard</h1>
           <p className="page-subtitle">
-            Review all synthetic applications, filter by status or role, inspect reviewer assignments, and execute server-permitted transitions.
+            Review all synthetic applications, filter by status or role, manage reviewer assignments, and execute permitted transitions.
           </p>
         </div>
         <div className="actions-row">
@@ -113,8 +111,8 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
             <DownloadIcon size={14} />
             <span>Export JSON</span>
           </button>
-          <button type="button" className="btn" onClick={loadApplications} disabled={loading}>
-            <RefreshIcon size={15} />
+          <button type="button" className="btn btn-sm btn-secondary" onClick={loadApplications} disabled={loading}>
+            <RefreshIcon size={14} />
             <span>Refresh Queue</span>
           </button>
         </div>
@@ -122,7 +120,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
 
       {actorRole === "viewer" && (
         <NoticeBanner variant="info" title="Read-Only Mode:">
-          You are acting as <span className="mono">viewer</span>. Permitted transition buttons are empty per backend RBAC rules.
+          You are acting as <span className="mono">viewer</span>. Permitted transition controls are disabled per backend RBAC policy.
         </NoticeBanner>
       )}
 
@@ -133,37 +131,56 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
           <div className="stat-card">
             <div className="stat-card-top">
               <div className="stat-label">Total Applications</div>
-              <span className="stat-icon-badge"><LayersIcon size={16} /></span>
+              <span className="stat-icon-badge"><LayersIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.total}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.total}</div>
+              <span className="stat-indicator" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
-              <div className="stat-label">Pending Triage</div>
-              <span className="stat-icon-badge"><ClockIcon size={16} /></span>
+              <div className="stat-label">Pending Applications</div>
+              <span className="stat-icon-badge pending"><ClockIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.pending}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.pending}</div>
+              <span className="stat-indicator pending" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
               <div className="stat-label">Open Review</div>
-              <span className="stat-icon-badge"><EyeIcon size={16} /></span>
+              <span className="stat-icon-badge open"><EyeIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.open}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.open}</div>
+              <span className="stat-indicator open" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
-              <div className="stat-label">Closed</div>
-              <span className="stat-icon-badge"><CheckCircleIcon size={16} /></span>
+              <div className="stat-label">Closed Applications</div>
+              <span className="stat-icon-badge closed"><CheckCircleIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_status.closed}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_status.closed}</div>
+              <span className="stat-indicator closed" aria-hidden="true" />
+            </div>
           </div>
+
           <div className="stat-card">
             <div className="stat-card-top">
               <div className="stat-label">Recruiter Assigned</div>
-              <span className="stat-icon-badge"><UserCheckIcon size={16} /></span>
+              <span className="stat-icon-badge"><UserCheckIcon size={15} /></span>
             </div>
-            <div className="stat-value">{summary.by_reviewer_role.recruiter}</div>
+            <div className="stat-value-row">
+              <div className="stat-value">{summary.by_reviewer_role.recruiter}</div>
+              <span className="stat-indicator" aria-hidden="true" />
+            </div>
           </div>
         </div>
       )}
@@ -215,7 +232,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
           {(searchId || statusFilter !== "all" || roleFilter !== "all") && (
             <button
               type="button"
-              className="btn"
+              className="btn btn-secondary"
               onClick={() => {
                 setSearchId("");
                 setStatusFilter("all");
@@ -231,7 +248,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
       <section className="card" aria-labelledby="recruiter-table-heading">
         <div className="card-header">
           <h2 id="recruiter-table-heading" className="card-title">
-            <BriefcaseIcon size={18} />
+            <span className="card-title-icon"><BriefcaseIcon size={17} /></span>
             <span>Applications ({data?.filtered_count ?? 0})</span>
           </h2>
         </div>
@@ -245,7 +262,7 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
             action={
               <button
                 type="button"
-                className="btn btn-sm"
+                className="btn btn-sm btn-secondary"
                 onClick={() => {
                   setSearchId("");
                   setStatusFilter("all");
@@ -257,69 +274,13 @@ export function RecruiterDashboardPage({ actorRole, onOpenDetails }) {
             }
           />
         ) : (
-          <div className="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Application ID</th>
-                  <th>Role</th>
-                  <th>Status</th>
-                  <th>Submitted Date</th>
-                  <th>Reviewer Role</th>
-                  <th>Permitted Transitions</th>
-                  <th>Details</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((app) => (
-                  <tr key={app.application_id}>
-                    <td className="mono">{app.application_id}</td>
-                    <td>
-                      <StatusBadge value={app.role} />
-                    </td>
-                    <td>
-                      <StatusBadge value={app.status} />
-                    </td>
-                    <td>{app.submitted_date}</td>
-                    <td>
-                      <div className="actions-row">
-                        <StatusBadge value={app.reviewer_role} />
-                        {app.permitted_actions?.can_reassign_reviewer && (
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            disabled={busyId === app.application_id}
-                            onClick={() => handleReviewerToggle(app)}
-                            title="Switch reviewer_role between recruiter and viewer"
-                          >
-                            <SwitchIcon size={13} />
-                            <span>Switch</span>
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                    <td>
-                      <TransitionActions
-                        application={app}
-                        busyId={busyId}
-                        onTransition={handleTransition}
-                        showEmptyLabel
-                      />
-                    </td>
-                    <td>
-                      <button
-                        type="button"
-                        className="btn btn-sm"
-                        onClick={() => onOpenDetails(app.application_id)}
-                      >
-                        View Details
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ApplicationsTable
+            items={items}
+            busyId={busyId}
+            onOpenDetails={onOpenDetails}
+            onTransition={handleTransition}
+            onReassignReviewer={handleReviewerToggle}
+          />
         )}
       </section>
     </>
